@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informe UNEFA – Infrarrojo (IR)</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+
+  <!-- ================= PORTADA (Hoja 1) ================= -->
+  <section class="hoja portada" id="portada">
+    <header class="portada-logos">
+      <img src="Logo-Unefa.png" alt="Logo UNEFA" class="logo" />
+      <img src="Logo-Unefa.png" alt="Logo UNEFA" class="logo" />
+    </header>
+
+    <div class="portada-encabezado">
+      <p>REPÚBLICA BOLIVARIANA DE VENEZUELA</p>
+      <p>MINISTERIO DEL PODER POPULAR PARA LA DEFENSA</p>
+      <p>UNIVERSIDAD NACIONAL EXPERIMENTAL POLITÉCNICA</p>
+      <p>DE LA FUERZA ARMADA NACIONAL</p>
+      <p>UNEFA – NÚCLEO GUÁRICO</p>
+      <p>INGENIERÍA DE SISTEMAS – VIII SEMESTRE</p>
+    </div>
+
+    <div class="portada-titulo">
+      <h1>Infrarrojo (IR)</h1>
+    </div>
+
+    <footer class="portada-firmas">
+      <div class="firma">
+        <span class="etiqueta">Profesor:</span>
+        <span class="nombre">Raúl Blanca</span>
+      </div>
+      <div class="firma">
+        <span class="etiqueta">Bachiller:</span>
+        <span class="nombre">Rafael Flores</span>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ================= CONTENIDO (Hojas siguientes) ================= -->
+  <!-- El contenido fuente se oculta; el script lo pagina dinámicamente -->
+  <div id="contenido-fuente" class="fuente-oculta">
+
+    <p>La radiación infrarroja (IR) es una banda del espectro electromagnético situada entre la luz visible (a partir de ~700 nm, más allá del rojo) y las microondas (~1 mm). No es visible a simple vista, pero se vincula estrechamente con la radiación térmica y diversas tecnologías ópticas y de comunicación.</p>
+
+    <h2>Bandas del espectro IR</h2>
+
+    <p><strong>Infrarrojo cercano (NIR):</strong> ~0,7–1,4 µm; se utiliza en sensores ópticos, visión artificial, enlaces de corto alcance y fibra óptica.</p>
+
+    <p><strong>Infrarrojo medio (MIR):</strong> ~1,4–3 µm; útil en espectroscopía y detección de absorción molecular de gases y compuestos.</p>
+
+    <p><strong>Infrarrojo lejano (FIR):</strong> ~3 µm–1 mm; asociado a emisión térmica de cuerpos a temperatura ambiente y superficies calientes.</p>
+
+    <h2>Claves físicas y técnicas</h2>
+
+    <p><strong>Emisión térmica:</strong> Todo cuerpo por encima del cero absoluto (0 K o −273,15 °C) emite radiación electromagnética; al subir la temperatura aumenta la energía emitida y se desplaza el pico hacia longitudes de onda menores (ley de desplazamiento de Wien).</p>
+
+    <p><strong>Detección:</strong> Requiere fotodetectores (como fotodiodos o sensores de silicio/InGaAs para NIR) o detectores térmicos / microbolómetros para medir variaciones de temperatura.</p>
+
+    <p><strong>Aplicaciones habituales:</strong> Controles remotos, sensores de proximidad, termografía industrial, astronomía infrarroja y teledetección.</p>
+
+    <p>Si buscas IR en otro contexto (como Impulse Response en audio/sistemas, Intermediate Representation en compiladores o Incident Response en seguridad), indícalo y lo enfocamos ahí.</p>
+  </div>
+
+  <!-- Contenedor donde el script inyectará las hojas de contenido -->
+  <main id="paginas-contenido"></main>
+
+  <!-- ================= SCRIPT DE PAGINACIÓN AUTOMÁTICA ================= -->
+  <script>
+    (function () {
+      const ALTO_UTIL_CM = 27.94 - 3 - 3;      // alto útil = 21.94 cm
+      const CM_A_PX = 96 / 2.54;                // 1 cm ≈ 37.795 px
+      const ALTO_UTIL_PX = ALTO_UTIL_CM * CM_A_PX;
+
+      // Convierte milímetros/px según el tamaño real del contenedor
+      function medirAltoUtil(hoja) {
+        const estilos = getComputedStyle(hoja);
+        const paddingTop = parseFloat(estilos.paddingTop);
+        const paddingBottom = parseFloat(estilos.paddingBottom);
+        return hoja.clientHeight - paddingTop - paddingBottom;
+      }
+
+      const fuente = document.getElementById("contenido-fuente");
+      const contenedor = document.getElementById("paginas-contenido");
+
+      // Extraer nodos hijos del contenido fuente
+      const nodos = Array.from(fuente.childNodes).filter(n => {
+        if (n.nodeType === Node.TEXT_NODE && n.textContent.trim() === "") return false;
+        return true;
+      });
+
+      // Crear primera hoja
+      function crearHoja(numero) {
+        const hoja = document.createElement("section");
+        hoja.className = "hoja contenido";
+
+        const cuerpo = document.createElement("div");
+        cuerpo.className = "cuerpo-hoja";
+        hoja.appendChild(cuerpo);
+
+        const pie = document.createElement("div");
+        pie.className = "numero-pagina";
+        pie.textContent = numero;
+        hoja.appendChild(pie);
+
+        return { hoja, cuerpo };
+      }
+
+      // Paginado
+      let numeroPagina = 1;
+      let { hoja, cuerpo } = crearHoja(numeroPagina);
+      contenedor.appendChild(hoja);
+
+      let altoUtil = medirAltoUtil(hoja);
+
+      nodos.forEach((nodo) => {
+        const clon = nodo.cloneNode(true);
+        cuerpo.appendChild(clon);
+
+        if (cuerpo.scrollHeight > altoUtil && cuerpo.childNodes.length > 1) {
+          cuerpo.removeChild(clon);
+          numeroPagina++;
+          ({ hoja, cuerpo } = crearHoja(numeroPagina));
+          contenedor.appendChild(hoja);
+          altoUtil = medirAltoUtil(hoja);
+          cuerpo.appendChild(clon);
+        }
+      });
+
+      // Si quedó una hoja vacía, eliminarla
+      const ultima = contenedor.lastElementChild;
+      if (ultima && ultima.querySelector(".cuerpo-hoja").childNodes.length === 0) {
+        ultima.remove();
+      }
+
+      // Recalcular al cambiar tamaño de ventana (responsive)
+      let temporizador;
+      window.addEventListener("resize", () => {
+        clearTimeout(temporizador);
+        temporizador = setTimeout(repaginar, 300);
+      });
+
+      function repaginar() {
+        // Reconstruir desde la fuente original
+        contenedor.innerHTML = "";
+        numeroPagina = 1;
+        ({ hoja, cuerpo } = crearHoja(numeroPagina));
+        contenedor.appendChild(hoja);
+        altoUtil = medirAltoUtil(hoja);
+
+        nodos.forEach((nodo) => {
+          const clon = nodo.cloneNode(true);
+          cuerpo.appendChild(clon);
+          if (cuerpo.scrollHeight > altoUtil && cuerpo.childNodes.length > 1) {
+            cuerpo.removeChild(clon);
+            numeroPagina++;
+            ({ hoja, cuerpo } = crearHoja(numeroPagina));
+            contenedor.appendChild(hoja);
+            altoUtil = medirAltoUtil(hoja);
+            cuerpo.appendChild(clon);
+          }
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>

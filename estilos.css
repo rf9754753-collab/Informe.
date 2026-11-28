@@ -1,0 +1,207 @@
+/* ============================================================
+   INFORME FORMAL UNEFA – Estilos
+   Fuente: Times New Roman 12pt | Interlineado 1.5 | Justificado
+   Márgenes: Izq 4cm | Sup 3cm | Der 3cm | Inf 3cm
+   ============================================================ */
+
+/* ---------- Reset básico ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: #d9d9d9;      /* Fondo gris claro */
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt;
+  line-height: 1.5;
+  color: #000;
+}
+
+body {
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ---------- Hoja tamaño carta ---------- */
+.hoja {
+  position: relative;
+  width: 21.59cm;
+  min-height: 27.94cm;
+  background-color: #fff;
+  padding: 3cm 3cm 3cm 4cm;        /* Sup Der Inf Izq */
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+/* ---------- Texto general ---------- */
+p {
+  text-align: justify;
+  text-indent: 1.25cm;
+  margin-bottom: 6pt;
+}
+
+h1, h2, h3 {
+  font-family: "Times New Roman", Times, serif;
+  text-align: left;
+  margin: 6pt 0;
+}
+
+h2 {
+  font-size: 12pt;
+  font-weight: bold;
+  text-transform: none;
+}
+
+/* ---------- Portada ---------- */
+.portada {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.portada-logos {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.logo {
+  width: 40px;
+  height: auto;
+}
+
+.portada-encabezado p {
+  text-align: center;
+  text-indent: 0;
+  font-size: 11pt;
+  line-height: 1.4;
+  margin: 0;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.portada-titulo h1 {
+  font-size: 22pt;
+  font-weight: bold;
+  text-align: center;
+  margin: 0;
+}
+
+.portada-firmas {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 2cm;
+}
+
+.firma {
+  display: flex;
+  flex-direction: column;
+  gap: 4pt;
+  font-size: 12pt;
+}
+
+.firma:first-child {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.firma:last-child {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.firma .etiqueta {
+  font-weight: bold;
+}
+
+/* ---------- Hojas de contenido ---------- */
+.contenido {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cuerpo-hoja {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ---------- Numeración inferior centrada ---------- */
+.numero-pagina {
+  text-align: center;
+  font-size: 12pt;
+  margin-top: 10pt;
+  font-family: "Times New Roman", Times, serif;
+}
+
+/* ---------- Utilidad: ocultar fuente de contenido ---------- */
+.fuente-oculta {
+  display: none;
+}
+
+/* ============================================================
+   RESPONSIVE – Adaptación a celulares y tablets
+   ============================================================ */
+@media (max-width: 900px) {
+  body {
+    padding: 0;
+    gap: 0;
+  }
+
+  .hoja {
+    width: 100%;
+    min-height: auto;
+    padding: 2cm 1.2cm 2cm 2cm;   /* Márgenes reducidos para móvil */
+    box-shadow: none;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .logo {
+    width: 34px;
+  }
+
+  .portada-titulo h1 {
+    font-size: 18pt;
+  }
+
+  .portada-encabezado p {
+    font-size: 10pt;
+  }
+}
+
+@media (max-width: 480px) {
+  html, body {
+    font-size: 11pt;
+  }
+
+  .hoja {
+    padding: 1.5cm 1cm 1.5cm 1.5cm;
+  }
+
+  .portada-titulo h1 {
+    font-size: 16pt;
+  }
+
+  .logo {
+    width: 30px;
+  }
+
+  .portada-firmas {
+    flex-direction: column;
+    align-items: center;
+    gap: 20pt;
+  }
+
+  .firma:first-child,
+  .firma:last-child {
+    align-items: center;
+    text-align: center;
+  }
+}
